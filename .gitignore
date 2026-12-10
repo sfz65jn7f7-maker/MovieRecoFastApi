@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+data/
+*.joblib
+.pytest_cache/
+.idea/
+.vscode/
