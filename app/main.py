@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app.core.database import close_driver, get_driver
 
+from app.controllers.movie_controller import router as movie_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -19,6 +20,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(movie_router)
 
 @app.get("/health")
 def health():
